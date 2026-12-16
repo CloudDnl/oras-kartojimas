@@ -8,7 +8,7 @@ if [[ $# -ne 1 ]]; then
   exit 2
 fi
 
-if [[ $1 -le 0 ]]; then
+if [[ $1 -lt 0 ]]; then
   echo "Šalta"
 elif [[ $1 -le 15 ]]; then
   echo "Vėsu"
