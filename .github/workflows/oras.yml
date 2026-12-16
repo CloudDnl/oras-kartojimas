@@ -1,0 +1,11 @@
+name: Oro testai
+on: push
+
+jobs:
+  testai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Paleisti testą
+        run: ./oras-testas.sh
+        working-directory: failai
