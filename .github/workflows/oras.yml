@@ -1,5 +1,7 @@
 name: Oro testai
-on: push
+on: 
+  push:
+  pull_request:
 
 jobs:
   testai:
@@ -9,3 +11,18 @@ jobs:
       - name: Paleisti testą
         run: ./oras-testas.sh
         working-directory: failai
+
+  ribu-testai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Paleisti testą
+        run: ./ribu-testas.sh
+        working-directory: failai
+
+  diegimas:
+    needs: [testai, ribu-testai]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Diegimas
+        run: echo "Diegimas atliktas"
